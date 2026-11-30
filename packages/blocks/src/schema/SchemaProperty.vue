@@ -60,6 +60,7 @@ import { toNodeKey, useSchemaExpansion } from './helpers/schema-expansion'
 import { shouldDisplayDescription } from './helpers/should-display-description'
 import { shouldDisplayHeading } from './helpers/should-display-heading'
 import { sortPropertyNames } from './helpers/sort-property-names'
+import { unwrapContentSchema } from './helpers/unwrap-content-schema'
 import { unwrapForRead } from './helpers/unwrap-for-read'
 import { useLocalization } from './localization'
 import Schema from './Schema.vue'
@@ -145,7 +146,9 @@ const SINGLE_ITEM_COMPOSITIONS = ['oneOf', 'anyOf', 'allOf'] as const
  */
 const optimizedValue = computed(() =>
   normalizeObjectComposition(
-    optimizeValueForDisplay(resolveDynamicSchema(unwrapForRead(props.schema))),
+    optimizeValueForDisplay(
+      resolveDynamicSchema(unwrapContentSchema(unwrapForRead(props.schema))),
+    ),
     props.name,
   ),
 )
